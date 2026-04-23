@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Study Planner</h1>
+
+    <input type="text" id="subject" placeholder="Enter Subject">
+    <br><br>
+
+    <input type="number" id="hours" placeholder="Hours">
+    <br><br>
+
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+function addTask() {
+    var subject = document.getElementById("subject").value;
+    var hours = document.getElementById("hours").value;
+
+    if(subject === "" || hours === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    var list = document.getElementById("list");
+    var li = document.createElement("li");
+
+    li.innerText = subject + " - " + hours + " hours";
+
+    list.appendChild(li);
+
+    document.getElementById("subject").value = "";
+    document.getElementById("hours").value = "";
+}
+</script>
+
+</body>
+</html>
